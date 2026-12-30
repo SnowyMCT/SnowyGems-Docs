@@ -1,0 +1,306 @@
+/**
+ * 首页的局部样式（只在 index.tsx 里生效）。
+ * 全局配色与字体变量在 src/css/custom.css 的「1. 设计令牌」里。
+ */
+
+/* ── 顶部大横幅 ─────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 1.25rem 4rem;
+}
+
+/* 背景光晕: 两个大号模糊圆, 纯 CSS 不用图片 */
+.heroGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.25), transparent 55%),
+    radial-gradient(circle at 82% 8%, rgba(6, 182, 212, 0.2), transparent 52%);
+  filter: blur(6px);
+  /* 底部渐隐: 让光晕自然融进页面背景, 不出现一条硬边 */
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.heroInner {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--sg-border);
+  background: var(--sg-surface);
+  color: var(--sg-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.heroTitle {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--sg-text);
+}
+
+.heroTitleAccent {
+  background: linear-gradient(120deg, #4f46e5, #6366f1 45%, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroSubtitle {
+  margin: 0 auto 0.9rem;
+  max-width: 620px;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+.heroLead {
+  margin: 0 auto 2rem;
+  max-width: 640px;
+  color: var(--sg-text-muted);
+  font-size: 1rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* 描边按钮(次要操作) */
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--sg-radius-sm);
+  border: 1px solid var(--sg-border-strong);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ghostButton:hover {
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary-light);
+  transform: translateY(-1px);
+}
+
+/* ── 数字条 ─────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 720px;
+  margin: 3rem auto 0;
+  padding: 0;
+}
+
+.stat {
+  padding: 0.9rem 0.5rem;
+  border-radius: var(--sg-radius);
+  border: 1px solid var(--sg-border);
+  background: color-mix(in srgb, var(--sg-surface) 78%, transparent);
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.statValue {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--ifm-color-primary), var(--sg-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--sg-text-muted);
+}
+
+/* ── 特性卡片 ───────────────────────────────────────────── */
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 1rem;
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: 2.2rem;
+}
+
+.sectionHead h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  color: var(--sg-text);
+}
+
+.sectionHead p {
+  color: var(--sg-text-muted);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.5rem 1.35rem;
+  border-radius: var(--sg-radius-lg);
+  border: 1px solid var(--sg-border);
+  background: var(--sg-surface);
+  box-shadow: var(--sg-shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ifm-color-primary-lighter);
+  box-shadow: var(--sg-shadow-lg);
+  text-decoration: none;
+}
+
+.cardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    140deg,
+    rgba(99, 102, 241, 0.16),
+    rgba(6, 182, 212, 0.16)
+  );
+  font-size: 1.35rem;
+}
+
+.cardTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.cardBody {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--sg-text-muted);
+}
+
+.cardCta {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+/* ── 底部速查条 ─────────────────────────────────────────── */
+.quickStart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  align-items: center;
+  max-width: 1180px;
+  margin: 3rem auto 4rem;
+  padding: 2.2rem;
+  border-radius: var(--sg-radius-lg);
+  border: 1px solid var(--sg-border);
+  background:
+    linear-gradient(
+      130deg,
+      rgba(99, 102, 241, 0.1),
+      rgba(6, 182, 212, 0.08)
+    ),
+    var(--sg-surface);
+  box-shadow: var(--sg-shadow);
+}
+
+.quickTextBox h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--sg-text);
+}
+
+.quickTextBox p {
+  color: var(--sg-text-muted);
+  margin-bottom: 1.2rem;
+}
+
+.quickCode {
+  margin: 0;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--sg-radius);
+  background: #0b1020;
+  color: #dbe4ff;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.88rem;
+  line-height: 1.9;
+  overflow-x: auto;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+}
+
+.quickCode code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* ── 响应式 ─────────────────────────────────────────────── */
+@media (max-width: 996px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quickStart {
+    grid-template-columns: 1fr;
+    padding: 1.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 3.5rem 1rem 2.5rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

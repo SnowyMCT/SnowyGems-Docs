@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity="0.16" fill="#ffffff">
+    <circle cx="180" cy="120" r="2"/><circle cx="420" cy="80" r="1.5"/><circle cx="900" cy="140" r="2"/>
+    <circle cx="1080" cy="90" r="1.5"/><circle cx="760" cy="520" r="2"/><circle cx="1120" cy="460" r="1.5"/>
+    <circle cx="120" cy="520" r="1.5"/><circle cx="320" cy="560" r="1"/>
+  </g>
+  <g transform="translate(96 200)">
+    <path d="M96 0 190 78 96 280 2 78z" fill="url(#gem)" opacity="0.95"/>
+    <path d="M96 0 190 78 96 280 2 78z" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M96 0v280M2 78h188M60 26 96 78l36-52" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <text x="380" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="92" font-weight="700" fill="#ffffff">SnowyGems</text>
+  <text x="384" y="370" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="38" fill="#c7d2fe">像换装备零件一样，给武器镶宝石</text>
+  <text x="384" y="450" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="28" fill="#93c5fd">属性 · 附魔 · 常驻 BUFF · 主动技能 · 符文锻造 · 拆卸</text>
+</svg>
