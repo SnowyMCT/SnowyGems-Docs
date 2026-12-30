@@ -16,12 +16,13 @@ const config: Config = {
   },
 
   // 部署用: 站点根地址与子路径。
-  //   url      GitHub Pages 的域名(Monostar-14.github.io)
-  //   baseUrl  GitHub Pages 项目站点的子路径; 如果以后买了域名/单独仓库改为 '/'
-  url: 'https://Monostar-14.github.io',
-  baseUrl: '/SnowyGems-Docs/',
+  //   url      自定义域名(GitHub Pages + CNAME, 见 static/CNAME)
+  //   baseUrl  独立域名挂在根路径, 所以是 '/'
+  url: 'https://sgem.monostar14.top',
+  baseUrl: '/',
 
-  organizationName: 'Monostar-14',
+  // GitHub Pages 仓库: github.com/SnowyMCT/SnowyGems-Docs
+  organizationName: 'SnowyMCT',
   projectName: 'SnowyGems-Docs',
 
   onBrokenLinks: 'throw',
