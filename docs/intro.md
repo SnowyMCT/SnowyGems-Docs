@@ -10,6 +10,10 @@ sidebar_position: 1
 > 像换装备零件一样，给武器装备镶宝石。
 > 属性、附魔、常驻 BUFF、技能 —— 插件全部覆盖。
 
+
+
+![bStats 统计数据](https://bstats.org/signatures/bukkit/SnowyGems.svg)
+
 ## 能力一览
 
 | 模块             | 内容                                                                                                     |
